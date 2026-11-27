@@ -93,6 +93,31 @@ document.body.appendChild(h);
 setTimeout(()=>h.remove(),6000);
 }
 setInterval(hearts,500);
+  <div id="hearts"></div>
+<style>
+.heart{
+position:fixed;
+bottom:-30px;
+font-size:22px;
+animation:floatUp 6s linear forwards;
+pointer-events:none;
+z-index:9999;
+}
+@keyframes floatUp{
+0%{transform:translateY(0);opacity:0}
+10%{opacity:1}
+100%{transform:translateY(-110vh);opacity:0}
+}
+</style>
+<script>
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},700);
 </script>
 </body>
 </html>
