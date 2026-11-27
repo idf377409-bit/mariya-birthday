@@ -1,1 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Mariya ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;min-height:100vh;text-align:center;color:white;
+font-family:Arial,sans-serif;padding:20px;
+background:linear-gradient(135deg,#16091f,#501747,#120d2b);
+overflow-x:hidden
+}
+h1{color:#ffb6d9}
+.box{
+max-width:600px;margin:30px auto;padding:25px;
+background:rgba(255,255,255,.09);
+border:1px solid rgba(255,255,255,.2);
+border-radius:20px
+}
+button{
+background:#ff72b6;color:#fff;border:0;
+padding:13px 20px;border-radius:30px;
+font-size:16px;margin:10px;cursor:pointer
+}
+#letter{display:none;line-height:1.8}
+.heart{position:fixed;bottom:-20px;animation:up 6s linear infinite}
+@keyframes up{to{transform:translateY(-110vh);opacity:0}}
+</style>
+</head>
+<body>
 
+<h1>🎂 Happy Birthday Mariya 🎂</h1>
+<p>A little surprise made just for you ❤️</p>
+
+<div class="box">
+<h2 id="count"></h2>
+<p>Until your special day 🎀</p>
+<button onclick="openLetter()">Open Your Secret Letter 💌</button>
+<div id="letter"></div>
+</div>
+
+<div class="box">
+<h2>✨ A little secret ✨</h2>
+<button onclick="secret()">Tap here 👀</button>
+<p id="secretmsg"></p>
+</div>
+
+<div class="box">
+<h2>🎁 Final Surprise</h2>
+<button onclick="final()">Don't click... or do you? 😜</button>
+<p id="finalmsg"></p>
+</div>
+
+<script>
+function timer(){
+let target=new Date("2026-11-28T00:00:00").getTime();
+let now=new Date().getTime();
+let diff=target-now;
+if(diff<=0){
+document.getElementById("count").innerHTML="🎉 It's your special day! 🎉";
+return;
+}
+let d=Math.floor(diff/86400000);
+let h=Math.floor(diff%86400000/3600000);
+let m=Math.floor(diff%3600000/60000);
+let s=Math.floor(diff%60000/1000);
+document.getElementById("count").innerHTML=d+"d "+h+"h "+m+"m "+s+"s";
+}
+timer();setInterval(timer,1000);
+
+let msg="Dear Mariya ❤️\n\nHappy Birthday! I hope today brings you lots of happiness, laughter and beautiful moments. May your dreams keep growing and may you always have reasons to smile.\n\nThank you for being a special part of my life and for the memories we share. Wishing you a wonderful year ahead, full of good things.\n\nHave the happiest birthday! 🎀";
+function openLetter(){
+let el=document.getElementById("letter");
+el.style.display="block";
+el.innerHTML=msg.replace(/\n/g,"<br>");
+}
+function secret(){
+document.getElementById("secretmsg").innerHTML=
+"✨ You deserve happiness, kindness and countless beautiful moments. Never stop being you! ❤️";
+}
+function final(){
+document.getElementById("finalmsg").innerHTML=
+"🎉🎂 HAPPY BIRTHDAY MARIYA! 🎂🎉<br>May your day be filled with smiles, laughter and wonderful memories! 💖";
+}
+function hearts(){
+let h=document.createElement("div");
+h.className="heart";h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(15+Math.random()*25)+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+}
+setInterval(hearts,500);
+</script>
+</body>
+</html>
