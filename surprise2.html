@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy Birthday Mariya ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;padding:20px;
+font-family:Arial,sans-serif;
+color:white;text-align:center;
+background:linear-gradient(135deg,#100716,#3b1238,#090710);
+min-height:100vh;
+}
+.card{
+background:rgba(255,255,255,.08);
+border:1px solid rgba(255,255,255,.15);
+padding:22px;margin:18px auto;
+border-radius:20px;max-width:600px;
+}
+h1{color:#ffb6d9}
+button{
+background:#ff69b4;color:white;
+border:none;padding:13px 20px;
+border-radius:30px;margin:8px;
+font-size:16px;cursor:pointer;
+}
+p{line-height:1.8}
+.hidden{display:none}
+.photo{
+width:100%;max-width:300px;
+border-radius:16px;margin:12px auto;
+display:block;
+}
+.heart{
+position:fixed;bottom:-30px;
+animation:up 6s linear forwards;
+pointer-events:none;z-index:999;
+}
+@keyframes up{
+to{transform:translateY(-110vh);opacity:0}
+}
+#final{
+position:fixed;inset:0;
+background:#17091d;
+display:none;align-items:center;
+justify-content:center;flex-direction:column;
+z-index:9999;padding:20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎂 Happy Birthday Mariya 🎂</h1>
+<p>A little surprise made just for you ❤️</p>
+
+<div class="card">
+<h2>🎉 Birthday Countdown</h2>
+<h2 id="count">Loading...</h2>
+</div>
+
+<div class="card">
+<h2>💌 A Letter For You</h2>
+<button onclick="openLetter()">Open My Letter</button>
+<p id="letter" class="hidden"></p>
+</div>
+
+<div class="card">
+<h2>🤫 Secret Message</h2>
+<button onclick="secret()">Click For A Secret</button>
+<p id="secretMsg"></p>
+</div>
+
+<div class="card">
+<h2>📸 Little Memories</h2>
+<p>Choose a photo to reveal your memory.</p>
+
+<div id="photos"></div>
+
+<input type="file" accept="image/*" multiple
+onchange="loadPhotos(event)">
+</div>
+
+<div class="card">
+<h2>🎵 Our Music</h2>
+<input type="file" accept="audio/*" id="musicFile">
+<br>
+<button onclick="playMusic()">Play / Pause</button>
+<audio id="audio"></audio>
+</div>
+
+<div class="card">
+<h2>✨ One Last Surprise</h2>
+<button onclick="finalSurprise()">Open Final Surprise</button>
+</div>
+
+<div id="final">
+<h1>🎂 Happy Birthday Mariya ❤️</h1>
+<p>
+May your day be filled with happiness,
+beautiful memories and lots of smiles.
+</p>
+<button onclick="document.getElementById('final').style.display='none'">
+Close
+</button>
+</div>
+
+<script>
+let birthday=new Date("2026-11-28T00:00:00");
+function updateCount(){
+let now=new Date();
+let d=birthday-now;
+if(d<=0){
+document.getElementById("count").innerHTML=
+"🎉 Happy Birthday! 🎉";
+return;
+}
+let days=Math.floor(d/86400000);
+let hrs=Math.floor(d/3600000)%24;
+let mins=Math.floor(d/60000)%60;
+let secs=Math.floor(d/1000)%60;
+document.getElementById("count").innerHTML=
+days+" Days "+hrs+" Hours "+mins+
+" Minutes "+secs+" Seconds";
+}
+updateCount();
+setInterval(updateCount,1000);
+
+let message=
+"Happy Birthday, Mariya! ❤️ " +
+"May your life always be filled with happiness, " +
+"success and beautiful memories. " +
+"Thank you for being a wonderful friend. " +
+"Keep smiling and enjoy your special day! 🎂";
+
+function openLetter(){
+let el=document.getElementById("letter");
+el.classList.toggle("hidden");
+if(!el.dataset.done){
+el.innerHTML="";
+let i=0;
+function type(){
+if(i<message.length){
+el.innerHTML+=message.charAt(i);
+i++;
+setTimeout(type,35);
+}
+}
+type();
+el.dataset.done="1";
+}
+}
+
+function secret(){
+document.getElementById("secretMsg").innerHTML=
+"You deserve happiness, smiles and beautiful days. ❤️";
+}
+
+function final_surprise(){}
+function finalSurprise(){
+document.getElementById("final").style.display="flex";
+}
+
+function loadPhotos(event){
+let box=document.getElementById("photos");
+box.innerHTML="";
+Array.from(event.target.files).forEach((file,index)=>{
+let url=URL.createObjectURL(file);
+let div=document.createElement("div");
+div.className="card";
+div.innerHTML=
+'<button onclick="showPhoto(this)">Reveal Memory '+(index+1)+'</button>'+
+'<img class="photo hidden" src="'+url+'">'+
+'<p>Memory '+(index+1)+' ❤️</p>';
+box.appendChild(div);
+});
+}
+
+function showPhoto(btn){
+let img=btn.nextElementSibling;
+img.classList.toggle("hidden");
+}
+
+document.getElementById("musicFile").addEventListener("change",function(){
+let file=this.files[0];
+if(file){
+document.getElementById("audio").src=
+URL.createObjectURL(file);
+}
+});
+
+function playMusic(){
+let a=document.getElementById("audio");
+if(!a.src){
+alert("Please choose a music file first.");
+return;
+}
+if(a.paused)a.play();
+else a.pause();
+}
+
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(15+Math.random()*25)+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},700);
+</script>
+
+</body>
+</html>
